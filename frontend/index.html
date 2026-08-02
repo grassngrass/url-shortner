@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>URL Shortener</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>🔗 Shorten a URL</h1>
+      <p class="sub">FastAPI · Postgres · Redis · custom token-bucket rate limiter</p>
+    </header>
+
+    <!-- Rate-limit banner (hidden until a 429 arrives) -->
+    <div id="rate-banner" class="banner hidden" role="alert">
+      ⏳ Rate limited. Try again in <strong><span id="retry-count">0</span>s</strong>.
+    </div>
+
+    <section class="card">
+      <form id="shorten-form">
+        <label for="url">Long URL</label>
+        <input id="url" type="text" placeholder="https://example.com/very/long/path" required />
+
+        <div class="row">
+          <div class="col">
+            <label for="alias">Custom alias <span class="opt">(optional)</span></label>
+            <input id="alias" type="text" placeholder="my-link" />
+          </div>
+          <div class="col">
+            <label for="ttl">Expires in <span class="opt">(seconds, optional)</span></label>
+            <input id="ttl" type="number" min="1" placeholder="3600" />
+          </div>
+        </div>
+
+        <button id="shorten-btn" type="submit">Shorten</button>
+      </form>
+
+      <div id="error" class="error hidden"></div>
+
+      <div id="result" class="result hidden">
+        <span id="short-link" class="link"></span>
+        <button id="copy-btn" class="copy" title="Copy">Copy</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>📊 Look up stats</h2>
+      <form id="stats-form" class="stats-form">
+        <input id="stats-code" type="text" placeholder="short code, e.g. 4c92" required />
+        <button type="submit">Get stats</button>
+      </form>
+      <div id="stats-out" class="stats-out hidden"></div>
+    </section>
+
+    <footer>
+      <a href="/docs">API docs</a> · burst then throttle: try the Shorten button rapidly to trip the limiter.
+    </footer>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
